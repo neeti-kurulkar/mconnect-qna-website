@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/post-style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">Mconnect</a>
+        <nav class="nav-items">
+            <a href="/user/{{user.user_email}}/topics">Topics</a>
+            <a href="/">Log Out</a>
+        </nav>
+    </header>
+
+    <div class="content-box">
+        <h1>Topic: {{topic.topic_name}}</h1>
+
+        <div class="top">
+            <img src="{{ url_for('static', path='/images/post-image.jpg') }}" alt="Discussion image">
+            <form action="/post/" class="post-form" method="post">
+                <div class="heading">
+                    <h2>Ask a Question:</h2>
+                </div>
+                
+                <input type="hidden" name="user_id" value="{{user_id}}">
+                <input type="hidden" name="topic_name" value="{{topic.topic_name}}">
+
+                <textarea placeholder="Enter Your Question" name="post_content" rows="5" cols="50" required></textarea>
+
+                <button type="submit" class="btn">Post</button>
+            </form>
+        </div>
+
+        <div class="questions">
+            {% for post in user_posts %}
+            <div class="responses">
+                <div class="answer">
+                    <h4>{{post.user_name}} ({{post.user_type}}): </h4>
+                    <h2>Q. {{post.post_content}}</h2>
+                    <a href="/responses/{{user_id}}/{{topic_id}}/{{post.post_id}}">Answers</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
